@@ -1,0 +1,12 @@
+Property,Value
+Total Dataset Samples,10299.0
+Training Samples,7352.0
+Testing Samples (Held Out),2947.0
+Input Features,561.0
+Activity Classes,6.0
+Training Participants (Clients),21.0
+Testing Participants (Held Out),9.0
+Min Records per Client,281.0
+Max Records per Client,409.0
+Mean Records per Client,350.1
+Clients Missing Any Activity Class,0.0

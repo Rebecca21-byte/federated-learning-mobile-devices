@@ -1,0 +1,53 @@
+Federated Learning (FedAvg) Test Results (UCI HAR)
+==================================================
+Clients             : 21
+Communication Rounds: 10
+Local Epochs/Round  : 2
+Batch Size          : 64
+Learning Rate       : 0.001
+Train samples       : 7352
+Test samples        : 2947
+Accuracy            : 0.9203 (92.03%)
+Precision (weighted): 0.9218
+Recall (weighted)   : 0.9203
+F1-score (weighted) : 0.9201
+
+Comparison with Centralized ANN Baseline:
+Centralized Accuracy : 0.9427 (94.27%)
+FedAvg Accuracy      : 0.9203 (92.03%)
+Difference           : -2.24 percentage points
+
+Per-Round History:
+ round  train_loss  test_loss  test_accuracy
+     1    1.256093   0.988376       0.745165
+     2    0.740201   0.637814       0.779437
+     3    0.494675   0.460514       0.835087
+     4    0.358405   0.368851       0.858500
+     5    0.290419   0.316453       0.874109
+     6    0.241109   0.280130       0.887004
+     7    0.201227   0.247438       0.902273
+     8    0.172258   0.228960       0.907703
+     9    0.159628   0.225068       0.907024
+    10    0.143622   0.194601       0.920258
+
+Classification Report:
+                    precision    recall  f1-score   support
+
+           WALKING     0.9275    0.9798    0.9529       496
+  WALKING_UPSTAIRS     0.9313    0.9490    0.9401       471
+WALKING_DOWNSTAIRS     0.9404    0.8643    0.9007       420
+           SITTING     0.8945    0.8289    0.8605       491
+          STANDING     0.8414    0.9173    0.8777       532
+            LAYING     0.9981    0.9702    0.9839       537
+
+          accuracy                         0.9203      2947
+         macro avg     0.9222    0.9183    0.9193      2947
+      weighted avg     0.9218    0.9203    0.9201      2947
+
+Confusion Matrix:
+[[486   0  10   0   0   0]
+ [ 11 447  13   0   0   0]
+ [ 27  30 363   0   0   0]
+ [  0   2   0 407  81   1]
+ [  0   0   0  44 488   0]
+ [  0   1   0   4  11 521]]

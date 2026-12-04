@@ -1,0 +1,4 @@
+Model,Accuracy,Accuracy (%),Precision (weighted),Recall (weighted),F1-score (weighted)
+Original FedAvg (10 rounds),0.9203,92.03,0.9218,0.9203,0.9201
+Improved FedAvg (20 rounds),0.9355,93.55,0.9371,0.9355,0.9355
+Centralized ANN (25 epochs),0.9427,94.27,0.9442,0.9427,0.9427

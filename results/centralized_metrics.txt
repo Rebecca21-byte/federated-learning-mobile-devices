@@ -1,0 +1,30 @@
+Centralized Baseline Test Results (UCI HAR)
+===========================================
+Train samples       : 7352
+Test samples        : 2947
+Accuracy            : 0.9427 (94.27%)
+Precision (weighted): 0.9442
+Recall (weighted)   : 0.9427
+F1-score (weighted) : 0.9427
+
+Classification Report:
+                    precision    recall  f1-score   support
+
+           WALKING     0.9359    0.9718    0.9535       496
+  WALKING_UPSTAIRS     0.9355    0.9236    0.9295       471
+WALKING_DOWNSTAIRS     0.9507    0.9190    0.9346       420
+           SITTING     0.9602    0.8839    0.9205       491
+          STANDING     0.8832    0.9662    0.9228       532
+            LAYING     1.0000    0.9814    0.9906       537
+
+          accuracy                         0.9427      2947
+         macro avg     0.9442    0.9410    0.9419      2947
+      weighted avg     0.9442    0.9427    0.9427      2947
+
+Confusion Matrix:
+[[482   6   8   0   0   0]
+ [ 23 435  12   0   1   0]
+ [ 10  23 386   0   1   0]
+ [  0   1   0 434  56   0]
+ [  0   0   0  18 514   0]
+ [  0   0   0   0  10 527]]

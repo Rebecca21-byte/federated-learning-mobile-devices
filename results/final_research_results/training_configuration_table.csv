@@ -1,0 +1,10 @@
+Setting,Centralized ANN,Original FedAvg,Improved FedAvg
+Model Architecture,561 -> 128 -> 64 -> 6 (ReLU),561 -> 128 -> 64 -> 6 (ReLU),561 -> 128 -> 64 -> 6 (ReLU)
+Dropout Rate,0.2,0.2,0.2
+Optimizer & Learning Rate,Adam (lr=0.001),Adam (lr=0.001),Adam (lr=0.001)
+Loss Function,CrossEntropyLoss,CrossEntropyLoss,CrossEntropyLoss
+Batch Size,64,64,64
+Training Schedule,25 epochs (centralized),10 rounds x 2 local epochs,20 rounds x 2 local epochs
+Client Count,"1 (pooled 7,352 records)",21 simulated clients,21 simulated clients
+Feature Standardization,StandardScaler (train only),Federated mean/std (train only),Federated mean/std (train only)
+Random Seed,42,42,42

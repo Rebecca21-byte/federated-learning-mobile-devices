@@ -1,0 +1,4 @@
+Model,Rounds / Epochs,Accuracy,Accuracy (%),Precision (weighted),Recall (weighted),F1-score (weighted),Diff vs Centralized (pp)
+Centralized ANN,25 centralized epochs,0.9427,94.27,0.9442,0.9427,0.9427,0.0
+Original FedAvg,10 rounds x 2 local epochs,0.9203,92.03,0.9218,0.9203,0.9201,-2.24
+Improved FedAvg,20 rounds x 2 local epochs,0.9355,93.55,0.9371,0.9355,0.9355,-0.71

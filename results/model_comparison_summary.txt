@@ -1,0 +1,13 @@
+Centralized ANN vs. Federated ANN (FedAvg) Comparison
+=====================================================
+Test Samples                 : 2947
+Centralized Accuracy         : 94.27%
+Federated (FedAvg) Accuracy  : 92.03%
+Accuracy Difference          : -2.24 percentage points
+
+Comparison Table:
+              Metric  Centralized ANN  Federated ANN (FedAvg)  Difference (FedAvg - Centralized)  Difference (Percentage Points)
+            Accuracy           0.9427                  0.9203                            -0.0224                           -2.24
+Precision (weighted)           0.9442                  0.9218                            -0.0224                           -2.24
+   Recall (weighted)           0.9427                  0.9203                            -0.0224                           -2.24
+ F1-score (weighted)           0.9427                  0.9201                            -0.0226                           -2.26

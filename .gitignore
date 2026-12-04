@@ -1,0 +1,29 @@
+# Virtual environment
+.venv/
+
+# Python cache & bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# macOS & Jupyter
+.DS_Store
+.ipynb_checkpoints/
+
+# Raw UCI HAR dataset folders & inertial signals
+train/
+test/
+Inertial Signals/
+
+# Generated client partitions & saved PyTorch model weights
+data/clients/
+models/*.pt
+
+# Temporary & swap files
+*.tmp
+*.log
+*.swp
+*.swo
+*.bak
+*~
