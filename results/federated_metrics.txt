@@ -13,9 +13,9 @@ Recall (weighted)   : 0.9203
 F1-score (weighted) : 0.9201
 
 Comparison with Centralized ANN Baseline:
-Centralized Accuracy : 0.9427 (94.27%)
+Centralized Accuracy : 0.9318 (93.18%)
 FedAvg Accuracy      : 0.9203 (92.03%)
-Difference           : -2.24 percentage points
+Difference           : -1.15 percentage points
 
 Per-Round History:
  round  train_loss  test_loss  test_accuracy
@@ -28,7 +28,7 @@ Per-Round History:
      7    0.201227   0.247438       0.902273
      8    0.172258   0.228960       0.907703
      9    0.159628   0.225068       0.907024
-    10    0.143622   0.194601       0.920258
+    10    0.143621   0.194621       0.920258
 
 Classification Report:
                     precision    recall  f1-score   support

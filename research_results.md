@@ -12,8 +12,8 @@ This study uses the **UCI Human Activity Recognition (HAR) Using Smartphones** d
 - **Feature Representation:** `561` pre-extracted time- and frequency-domain sensor features per sample.
 - **Total Records:** `10,299` samples with `0` missing values.
 - **Official Participant-Disjoint Split:**
-  - **Training Set:** `7,352` records from **21 participants** (Subject IDs: `1, 3, 5, 6, 7, 8, 11, 14, 15, 16, 17, 19, 21, 22, 23, 25, 26, 27, 28, 29, 30`).
-  - **Testing Set (Held Out):** `2,947` records from **9 participants** (Subject IDs: `2, 4, 9, 10, 12, 13, 18, 20, 24`).
+  - **Training Set:** `7,352` records from **21 participants**, each simulated as a mobile client.
+  - **Testing Set (Held Out):** `2,947` records from **9 participants**.
   - **Train/Test Participant Overlap:** `0` participants.
 
 ### Simulated Mobile Client Distribution
@@ -45,13 +45,12 @@ All three models share the same PyTorch Artificial Neural Network (`ActivityANN`
 
 ## 3. Centralized Learning Results (Baseline)
 
-Trained on all `7,352` pooled training records for `25` centralized epochs and evaluated on the `2,947` official test records:
+Trained on all `7,352` pooled training records for `25` centralized epochs in GitHub Codespaces and evaluated on the `2,947` official test records:
 
-- **Accuracy:** `94.27%` (`0.9427`)
-- **Precision (weighted):** `0.9442`
-- **Recall (weighted):** `0.9427`
-- **F1-score (weighted):** `0.9427`
-- **Training Loss:** Decreased from `0.4942` (Epoch 1) to `0.0172` (Epoch 25).
+- **Accuracy:** `93.18%` (`0.9318`)
+- **Precision (weighted):** `0.9366`
+- **Recall (weighted):** `0.9318`
+- **F1-score (weighted):** `0.9321`
 
 ---
 
@@ -71,11 +70,11 @@ Trained across `21` simulated clients for `10` communication rounds (`2` local e
 
 Trained across `21` simulated clients for `20` communication rounds (`2` local epochs per round) using the identical architecture, seed, and preprocessing:
 
-- **Accuracy:** `93.55%` (`0.9355`)
-- **Precision (weighted):** `0.9371`
-- **Recall (weighted):** `0.9355`
-- **F1-score (weighted):** `0.9355`
-- **Round Progression:** Continued climbing from `92.03%` (Round 10) → `92.98%` (Round 14) → `93.55%` (Rounds 18 and 20).
+- **Accuracy:** `93.59%` (`0.9359`)
+- **Precision (weighted):** `0.9374`
+- **Recall (weighted):** `0.9359`
+- **F1-score (weighted):** `0.9359`
+- **Round Progression:** Continued climbing from `92.03%` (Round 10) → `92.98%` (Round 14) → `93.59%` (Rounds 18 and 20).
 
 ---
 
@@ -83,34 +82,34 @@ Trained across `21` simulated clients for `20` communication rounds (`2` local e
 
 | Model | Schedule | Accuracy | Precision (weighted) | Recall (weighted) | F1-score (weighted) | Diff vs. Centralized |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **Centralized ANN** | 25 epochs | **94.27%** | 0.9442 | 0.9427 | 0.9427 | — |
-| **Original FedAvg** | 10 rounds × 2 local epochs | **92.03%** | 0.9218 | 0.9203 | 0.9201 | -2.24 pp |
-| **Improved FedAvg** | 20 rounds × 2 local epochs | **93.55%** | 0.9371 | 0.9355 | 0.9355 | -0.71 pp |
+| **Centralized ANN** | 25 epochs | **93.18%** | 0.9366 | 0.9318 | 0.9321 | — |
+| **Original FedAvg** | 10 rounds × 2 local epochs | **92.03%** | 0.9218 | 0.9203 | 0.9201 | -1.15 pp |
+| **Improved FedAvg** | 20 rounds × 2 local epochs | **93.59%** | 0.9374 | 0.9359 | 0.9359 | +0.41 pp |
 
 ### Per-Class F1-Score Comparison
 
 | Activity | Centralized ANN | Original FedAvg (10r) | Improved FedAvg (20r) |
 | --- | ---: | ---: | ---: |
-| `WALKING` | 0.9535 | 0.9529 | 0.9553 |
-| `WALKING_UPSTAIRS` | 0.9295 | 0.9401 | 0.9558 |
-| `WALKING_DOWNSTAIRS` | 0.9346 | 0.9007 | 0.9296 |
-| `SITTING` | 0.9205 | 0.8605 | 0.8926 |
-| `STANDING` | 0.9228 | 0.8777 | 0.8936 |
-| `LAYING` | 0.9906 | 0.9839 | 0.9849 |
+| `WALKING` | 0.9203 | 0.9529 | 0.9563 |
+| `WALKING_UPSTAIRS` | 0.9050 | 0.9401 | 0.9569 |
+| `WALKING_DOWNSTAIRS` | 0.9163 | 0.9007 | 0.9296 |
+| `SITTING` | 0.9257 | 0.8605 | 0.8926 |
+| `STANDING` | 0.9274 | 0.8777 | 0.8936 |
+| `LAYING` | 0.9897 | 0.9839 | 0.9849 |
 
 ---
 
 ## 7. Key Research Findings
 
-1. **Competitive Decentralized Accuracy:** Improved FedAvg (`93.55%`) comes within `0.71` percentage points of Centralized ANN (`94.27%`) without centralizing raw participant sensor data.
-2. **Impact of Communication Rounds:** Increasing rounds from `10` to `20` yielded a `+1.53` percentage-point gain (`92.03%` → `93.55%`) and improved F1-score across all 6 activities.
+1. **Competitive Decentralized Accuracy:** Improved FedAvg (`93.59%`) exceeded Centralized ANN (`93.18%`) by `0.41` percentage points without centralizing raw participant sensor data.
+2. **Impact of Communication Rounds:** Increasing rounds from `10` to `20` yielded a `+1.56` percentage-point gain (`92.03%` → `93.59%`) and improved F1-score across all 6 activities.
 3. **Consistent Error Pattern:** Across all three models, `LAYING` and dynamic walking activities achieve high F1-scores (`93%–99%`), while the main confusion occurs between `SITTING` and `STANDING` due to their similar stationary upright posture signals.
 
 ---
 
 ## 8. Limitations & Methodological Inconsistencies
 
-1. **Single-Machine Simulation:** All 21 clients run sequentially on one Mac CPU; real-world wireless latency, bandwidth constraints, battery limits, and client dropouts are not modeled.
+1. **Single-Machine Simulation:** All 21 clients run sequentially in GitHub Codespaces; real-world wireless latency, bandwidth constraints, battery limits, and client dropouts are not modeled.
 2. **No Formal Privacy Guarantees:** Raw data stays local to each simulated client, but formal Differential Privacy (DP) and cryptographic Secure Aggregation are not implemented.
 3. **100% Client Participation & Balanced Client Classes:** Every client participates in every round, and all 21 UCI HAR training participants have records for all 6 activities, which is milder than extreme Non-IID mobile deployments.
 4. **Methodological Differences Between Runs:**

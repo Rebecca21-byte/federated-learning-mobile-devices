@@ -86,20 +86,20 @@ Implemented in `improved_federated_model.py`:
 
 | Model | Training Schedule | Accuracy | Precision (weighted) | Recall (weighted) | F1-score (weighted) | Diff vs. Centralized |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **Centralized ANN** | 25 epochs | **94.27%** | 0.9442 | 0.9427 | 0.9427 | — |
-| **Original FedAvg** | 10 rounds × 2 local epochs | **92.03%** | 0.9218 | 0.9203 | 0.9201 | -2.24 pp |
-| **Improved FedAvg** | 20 rounds × 2 local epochs | **93.55%** | 0.9371 | 0.9355 | 0.9355 | -0.71 pp |
+| **Centralized ANN** | 25 epochs | **93.18%** | 0.9366 | 0.9318 | 0.9321 | — |
+| **Original FedAvg** | 10 rounds × 2 local epochs | **92.03%** | 0.9218 | 0.9203 | 0.9201 | -1.15 pp |
+| **Improved FedAvg** | 20 rounds × 2 local epochs | **93.59%** | 0.9374 | 0.9359 | 0.9359 | +0.41 pp |
 
 **Key Takeaways:**
-- Doubling communication rounds from `10` to `20` improved FedAvg accuracy by **+1.53 percentage points** (`92.03%` → `93.55%`), narrowing the gap with Centralized ANN to just **0.71 percentage points**.
-- Dynamic activities (`WALKING`, `WALKING_UPSTAIRS`) and `LAYING` achieve `95%–98.5%` F1-score; most misclassifications occur between `SITTING` and `STANDING`.
+- Increasing communication rounds from `10` to `20` improved FedAvg accuracy by **+1.56 percentage points** (`92.03%` → `93.59%`); Improved FedAvg exceeded Centralized ANN by **0.41 percentage points**.
+- Improved FedAvg F1-scores for `WALKING`, `WALKING_UPSTAIRS`, and `LAYING` were `95.63%`, `95.69%`, and `98.49%`, respectively; confusion between `SITTING` and `STANDING` is a recurring source of error.
 - Full analysis is available in [research_results.md](research_results.md) and `results/final_research_results/`.
 
 ---
 
 ## 10. Research Limitations
 
-1. **Single-Machine Simulation:** All `21` clients run sequentially on one CPU; real-world wireless latency, bandwidth constraints, dropouts, and battery overhead are not modeled.
+1. **Single-Machine Simulation:** All `21` clients run sequentially in GitHub Codespaces; real-world wireless latency, bandwidth constraints, dropouts, and battery overhead are not modeled.
 2. **No Formal Privacy Guarantees:** Raw data stays local to each simulated client, but formal Differential Privacy (DP) and cryptographic Secure Aggregation are not implemented.
 3. **Full Client Participation & Balanced Client Classes:** `100%` of clients participate every round, and every UCI HAR training participant has all `6` activity classes (milder than extreme Non-IID mobile deployments).
 4. **Methodological Differences:** Centralized ANN ran `25` epochs vs. `20` (`10 × 2`) and `40` (`20 × 2`) local epochs in FedAvg; local `Adam` optimizer states are reinitialized each round in the federated scripts.

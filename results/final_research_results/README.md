@@ -7,7 +7,7 @@ This folder contains the consolidated tables, visualizations, and documentation 
 | File | Description |
 | --- | --- |
 | `final_model_comparison.csv` | Side-by-side comparison of Accuracy, Precision, Recall, F1-score, and percentage-point difference vs. Centralized ANN for all three models. |
-| `accuracy_comparison.png` | Bar chart comparing the final test accuracy of Centralized ANN (`94.27%`), Original FedAvg (`92.03%`), and Improved FedAvg (`93.55%`). |
+| `accuracy_comparison.png` | Bar chart comparing the final test accuracy of Centralized ANN (`93.18%`), Original FedAvg (`92.03%`), and Improved FedAvg (`93.59%`). |
 | `fedavg_communication_rounds_accuracy.png` | Line graph tracking FedAvg global test accuracy across communication rounds (1–10 and 1–20) against the Centralized ANN reference line. |
 | `confusion_matrix_comparison.png` | Three-panel confusion matrix comparison across all three models on the 2,947 official test samples. |
 | `per_class_metrics_comparison.csv` | Exact per-class Precision, Recall, F1-score, and Support for all 6 activities across all three models. |

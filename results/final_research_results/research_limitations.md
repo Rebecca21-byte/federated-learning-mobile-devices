@@ -1,9 +1,9 @@
 # Research Limitations
 
-This document summarizes the key limitations of the simulated Federated Learning experiments conducted on the UCI HAR dataset:
+This document summarizes the key limitations of the latest GitHub Codespaces Federated Learning experiments on the UCI Human Activity Recognition Using Smartphones dataset. The experiment used 7,352 training samples from 21 simulated clients and evaluated on 2,947 held-out samples from 9 participants, with 561 features and 6 activity classes. The latest test accuracies were 93.18% for Centralized ANN (25 epochs), 92.03% for Original FedAvg (10 rounds), and 93.59% for Improved FedAvg (20 rounds).
 
 1. **Single-Machine Simulation Environment:**
-   All 21 simulated mobile clients run sequentially on a single Mac CPU rather than on physical smartphones. Real-world mobile constraints—such as wireless network latency, bandwidth limits, intermittent Wi-Fi/cellular dropouts, and device battery or memory limits—are not modeled.
+   All 21 simulated mobile clients run sequentially in GitHub Codespaces rather than on physical smartphones. Real-world mobile constraints—such as wireless network latency, bandwidth limits, intermittent Wi-Fi/cellular dropouts, and device battery or memory limits—are not modeled.
 
 2. **No Formal Privacy Mechanisms:**
    Although raw sensor records remain on each simulated client and only model weights (plus training-only feature mean/standard deviation statistics) are shared with the server, this implementation does **not** include formal Differential Privacy (DP) noise addition or cryptographic Secure Aggregation.

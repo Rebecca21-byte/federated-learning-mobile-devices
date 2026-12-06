@@ -2,8 +2,8 @@ Three-Way Comparison: Original FedAvg vs. Improved FedAvg vs. Centralized ANN
 =============================================================================
                       Model  Accuracy  Accuracy (%)  Precision (weighted)  Recall (weighted)  F1-score (weighted)
 Original FedAvg (10 rounds)    0.9203         92.03                0.9218             0.9203               0.9201
-Improved FedAvg (20 rounds)    0.9355         93.55                0.9371             0.9355               0.9355
-Centralized ANN (25 epochs)    0.9427         94.27                0.9442             0.9427               0.9427
+Improved FedAvg (20 rounds)    0.9359         93.59                0.9374             0.9359               0.9359
+Centralized ANN (25 epochs)    0.9318         93.18                0.9366             0.9318               0.9321
 
-Improved FedAvg vs. Original FedAvg : +1.53 percentage points
-Improved FedAvg vs. Centralized ANN : -0.71 percentage points
+Improved FedAvg vs. Original FedAvg : +1.56 percentage points
+Improved FedAvg vs. Centralized ANN : +0.41 percentage points
